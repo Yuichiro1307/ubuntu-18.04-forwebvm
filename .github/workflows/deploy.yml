@@ -95,7 +95,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-
+      - name: Configure Docker DNS
+        run: |
+          sudo mkdir -p /etc/docker
+          echo '{"dns":["8.8.8.8","1.1.1.1"]}' | sudo tee /etc/docker/daemon.json
+          sudo systemctl restart docker
+          docker info
       - name: Generate the image_name.
         id: image_name_gen
         run: |
