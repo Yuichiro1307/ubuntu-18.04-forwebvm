@@ -104,7 +104,14 @@ jobs:
       - run: sudo mkdir -p $DEPLOY_DIR
 
       - name: Build i386 Dockerfile image.
-        run: docker build . --tag $TAG --file ${{ github.event.inputs.DOCKERFILE_PATH }} --platform=i386
+        run: |
+         docker build \
+         --network=host \
+         --tag $TAG \
+         --file ${{ github.event.inputs.DOCKERFILE_PATH }} \
+         --platform=i386 \
+          .
+
 
       - name: Run Docker container.
         run: |
